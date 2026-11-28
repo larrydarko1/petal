@@ -18,8 +18,8 @@ export async function confirmWarning(text: string, title: string): Promise<boole
 export async function showError(text: string): Promise<void> {
     try {
         await message(text, { title: 'Petal', kind: 'error' });
+        // eslint-disable-next-line larry/catch-reports -- the failure itself was logged where it happened; this only loses the notice of it
     } catch (err: unknown) {
-        // The failure itself was logged where it happened; this only loses the notice of it.
         log.error('Error dialog failed', { err });
     }
 }
