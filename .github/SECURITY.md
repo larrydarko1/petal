@@ -73,10 +73,11 @@ and no encryption-at-rest, and does not claim either.
 Also out of scope: the missing code-signing certificate. Releases are unsigned, the OS warning on
 first launch is expected, and the workaround is documented on the release page.
 
-Dependency advisories with no reachable path in Petal's code are tracked in the audit gate's
-allowlist ([larry.config.ts](../larry.config.ts)) rather than reported as vulnerabilities. Each
-entry carries the reason it cannot be fixed here, and CI fails once the advisory stops being
-reported — upstream shipped a fix, so the waiver has to go.
+Dependency advisories with no reachable path in Petal's code are waived rather than reported as
+vulnerabilities: npm packages in the audit gate's allowlist ([larry.config.ts](../larry.config.ts)),
+Rust crates in `[advisories] ignore` ([src-tauri/deny.toml](../src-tauri/deny.toml)). Each entry
+carries the reason it cannot be fixed here, and CI fails once the advisory stops being reported —
+upstream shipped a fix, so the waiver has to go.
 
 ## Supported Versions
 
