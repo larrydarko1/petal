@@ -25,3 +25,8 @@ coverage
 *.sw?
 
 prompts
+# Local configuration
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.env
