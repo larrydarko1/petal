@@ -37,7 +37,7 @@
         "rust:fmt": "cargo fmt --manifest-path src-tauri/Cargo.toml --check",
         "rust:lint": "cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings",
         "rust:test": "cargo test --manifest-path src-tauri/Cargo.toml",
-        "rust:deny": "cargo deny --manifest-path src-tauri/Cargo.toml check",
+        "rust:deny": "cargo deny --manifest-path src-tauri/Cargo.toml check -D advisory-not-detected",
         "test": "vitest run",
         "test:watch": "vitest",
         "test:coverage": "vitest run --coverage",

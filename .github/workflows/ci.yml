@@ -84,3 +84,5 @@ jobs:
               with:
                   manifest-path: src-tauri/Cargo.toml
                   command: check
+                  # A waiver whose advisory is gone fails instead of warning, so it gets removed.
+                  command-arguments: -D advisory-not-detected
