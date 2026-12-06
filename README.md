@@ -71,7 +71,7 @@ The one thing Petal writes on its own is a diagnostic log, rotated at 1 MB with 
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v24+ recommended) and npm
+- [Node.js](https://nodejs.org/) 26 and npm 11
 - [Rust](https://www.rust-lang.org/tools/install) (stable)
 - cargo-deny 0.20, for `npm run ci:check`: `cargo install --locked cargo-deny@0.20.2`
 - The [Tauri system dependencies](https://v2.tauri.app/start/prerequisites/) for your OS. On Debian/Ubuntu:
@@ -275,7 +275,7 @@ petal/
 ├── tests/                      # Vitest suites, mirroring src/
 ├── design/                     # Source design files: the app icon (PSD) and the README banner
 ├── .github/
-│   ├── actions/node-setup/     # Node 24 + npm ci, shared by every Node job
+│   ├── actions/node-setup/     # Node + npm ci, shared by every Node job
 │   ├── assets/                 # README banner and demo screenshot
 │   ├── ISSUE_TEMPLATE/         # Bug report and feature request forms
 │   ├── CONTRIBUTING.md
