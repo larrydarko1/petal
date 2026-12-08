@@ -284,7 +284,6 @@ petal/
 │   ├── FUNDING.yml             # GitHub Sponsors config
 │   └── workflows/
 │       ├── ci.yml              # CI pipeline (lint, type-check, test, build, Rust checks)
-│       ├── pr-title.yml        # Conventional-commit check on PR titles
 │       └── release.yml         # Linux release: tag, build, publish
 ├── .husky/                     # Git hooks (pre-commit, commit-msg)
 ├── eslint.config.js            # ESLint, from @larrydarko/lint-config
