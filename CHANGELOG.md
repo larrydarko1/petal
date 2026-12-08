@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-12-08
+
 ### Added
 
 - The release schedule in the README: a feature release every quarter, and fixes for urgent bugs within 7 days.
@@ -14,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - Updated two Rust libraries with published vulnerabilities: cookie to 0.18.3 and url to 2.5.9.
+- Updated serde_json, a Rust library that reads JSON, to 1.0.157 to close three published vulnerabilities.
 
 ### Changed
 
@@ -53,7 +56,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The first release: open, edit and save plain text files.
 
-[Unreleased]: https://github.com/larrydarko1/petal/compare/v1.0.5...HEAD
+[Unreleased]: https://github.com/larrydarko1/petal/compare/v1.0.6...HEAD
+[1.0.6]: https://github.com/larrydarko1/petal/compare/v1.0.5...v1.0.6
 [1.0.5]: https://github.com/larrydarko1/petal/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/larrydarko1/petal/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/larrydarko1/petal/compare/v1.0.2...v1.0.3
