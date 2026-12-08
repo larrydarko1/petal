@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - Updated two Rust libraries with published vulnerabilities: cookie to 0.18.3 and url to 2.5.9.
+- Updated serde_json, a Rust library that reads JSON, to 1.0.157 to close three published vulnerabilities.
 
 ### Changed
 
