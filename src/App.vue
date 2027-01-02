@@ -5,6 +5,7 @@ import { onFileOpened, type Unlisten } from '@/bridge/events';
 import { guardWindowClose } from '@/bridge/window';
 import { useDocument } from '@/composables/useDocument';
 import { shortcutLabel, useShortcuts } from '@/composables/useShortcuts';
+import { useSystemTheme } from '@/composables/useSystemTheme';
 
 const unlisteners: Unlisten[] = [];
 
@@ -21,6 +22,7 @@ const {
     confirmClose,
 } = useDocument();
 useShortcuts({ newFile, openFile, saveFile, saveFileAs });
+useSystemTheme();
 
 onMounted(async () => {
     // Listen before taking the queue, so a file opened in between is announced rather than lost.
@@ -143,7 +145,7 @@ onUnmounted(() => {
 
                 &:hover {
                     background: $color-accent-hover;
-                    color: $color-text;
+                    color: $color-surface-text;
                 }
 
                 &:active {

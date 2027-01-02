@@ -1,4 +1,4 @@
-// The palette as CSS: one custom property per colour, and the native colour
+// The palettes as CSS: one custom property per colour, and the native colour
 // scheme, so the scrollbar and the dialogs match. Reached only through
 // index.scss, so it is compiled once.
 @use '@/styles/variables' as *;
@@ -14,4 +14,21 @@
 :root,
 [data-theme='default'] {
     @include emit-theme($theme-default, dark);
+}
+
+// What the app wears: the desktop's colours. useSystemTheme.ts sets each `--system-*` Rust could
+// read; the fallbacks are CSS's own system colours, which follow light and dark by themselves.
+[data-theme='system'] {
+    color-scheme: var(--system-scheme, light dark);
+
+    --color-bg: var(--system-bg, canvas);
+    --color-text: var(--system-text, canvastext);
+    --color-surface: var(--system-surface, color-mix(in srgb, canvas 94%, canvastext));
+    --color-surface-text: var(--system-surface-text, canvastext);
+    --color-accent: var(--system-accent, accentcolor);
+    --color-border: color-mix(in srgb, var(--color-surface-text) 18%, var(--color-surface));
+    --color-text-muted: color-mix(in srgb, var(--color-surface-text) 75%, var(--color-surface));
+    --color-placeholder: color-mix(in srgb, var(--color-text) 65%, var(--color-bg));
+    --color-accent-hover: color-mix(in srgb, var(--color-accent) 15%, transparent);
+    --color-accent-active: color-mix(in srgb, var(--color-accent) 30%, transparent);
 }

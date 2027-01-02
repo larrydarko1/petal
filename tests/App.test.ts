@@ -2,9 +2,9 @@ import { flushPromises, mount } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import App from '@/App.vue';
-import { takePendingFiles } from '@/bridge/commands';
+import { readSystemTheme, takePendingFiles } from '@/bridge/commands';
 import { confirmWarning } from '@/bridge/dialogs';
-import { onFileOpened } from '@/bridge/events';
+import { onFileOpened, onThemeChanged } from '@/bridge/events';
 import { chooseFileToOpen, chooseFileToSave, readFile } from '@/bridge/files';
 import { guardWindowClose } from '@/bridge/window';
 
@@ -16,6 +16,7 @@ vi.mock('@/bridge/window');
 
 const unlistenFileOpened = vi.fn();
 const unlistenClose = vi.fn();
+const unlistenTheme = vi.fn();
 
 const editor = (wrapper: ReturnType<typeof mount>): HTMLTextAreaElement =>
     wrapper.find('textarea').element as HTMLTextAreaElement;
@@ -23,6 +24,8 @@ const editor = (wrapper: ReturnType<typeof mount>): HTMLTextAreaElement =>
 beforeEach(() => {
     vi.mocked(takePendingFiles).mockResolvedValue({ success: true, data: [] });
     vi.mocked(onFileOpened).mockResolvedValue(unlistenFileOpened);
+    vi.mocked(readSystemTheme).mockResolvedValue({ success: true, data: null });
+    vi.mocked(onThemeChanged).mockResolvedValue(unlistenTheme);
     vi.mocked(guardWindowClose).mockResolvedValue(unlistenClose);
     vi.mocked(readFile).mockResolvedValue({ success: true, data: 'saved text' });
 });
@@ -93,5 +96,6 @@ describe('App', () => {
         wrapper.unmount();
         expect(unlistenFileOpened).toHaveBeenCalledOnce();
         expect(unlistenClose).toHaveBeenCalledOnce();
+        expect(unlistenTheme).toHaveBeenCalledOnce();
     });
 });

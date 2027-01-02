@@ -59,12 +59,12 @@ $transition-base: $duration-base ease;
 
 // ── Palette ───────────────────────────────────────────────────────────────────
 
-// Raw values, not `color-mix()` over the accent: Petal runs on WebKit versions
-// that predate it.
+// Petal's own, Catppuccin Mocha, for a desktop whose colours can't be read.
 $theme-default: (
     'bg': #1e1e2e,
     'surface': #181825,
     'border': #313244,
+    'surface-text': #cdd6f4,
     'text': #cdd6f4,
     'text-muted': #a6adc8,
     'accent': #cba6f7,
@@ -76,6 +76,7 @@ $theme-default: (
 $color-bg: var(--color-bg);
 $color-surface: var(--color-surface);
 $color-border: var(--color-border);
+$color-surface-text: var(--color-surface-text);
 $color-text: var(--color-text);
 $color-text-muted: var(--color-text-muted);
 $color-accent: var(--color-accent);

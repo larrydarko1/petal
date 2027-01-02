@@ -30,7 +30,8 @@ export default defineConfig({
             ],
         },
         // Text is the three text tokens on the two surfaces. The accent only fills shapes and the translucent
-        // hover and selection washes sit under text already measured, so none of them is measured here.
+        // hover and selection washes sit under text already measured, so none of them is measured here. The
+        // desktop's own colours are only known at runtime, so only Petal's fallback palette is checked.
         'contrast': {
             themes: {
                 source: 'scss-maps',
@@ -39,7 +40,7 @@ export default defineConfig({
                 emitFile: 'src/styles/_theme.scss',
                 mixinFile: 'src/styles/_theme.scss',
             },
-            text: ['text', 'text-muted', 'placeholder'],
+            text: ['text', 'surface-text', 'text-muted', 'placeholder'],
             backgrounds: ['bg', 'surface'],
             scan: ['src'],
         },
@@ -103,8 +104,8 @@ export default defineConfig({
         },
         'pipeline': {},
         'refactoring': { claudeCode: true },
-        // One palette, `default`, as a map in _variables.scss that _theme.scss emits. The theme machinery
-        // waits for a second palette and costs one selector until then.
+        // One fixed palette, `default`, as a map in _variables.scss that _theme.scss emits. The one the app
+        // wears, `system`, has no map: its colours are the desktop's, set at runtime.
         'scss-standards': {
             styles: 'src/styles',
             src: 'src',
@@ -127,6 +128,14 @@ export default defineConfig({
                 reference: 'default',
                 emitFile: 'src/styles/_theme.scss',
                 mixinFile: 'src/styles/_theme.scss',
+            },
+            componentLocalVars: {
+                'system-accent': 'set by useSystemTheme.ts, from the desktop',
+                'system-scheme': 'set by useSystemTheme.ts, from the desktop',
+                'system-bg': 'set by useSystemTheme.ts, from the desktop',
+                'system-text': 'set by useSystemTheme.ts, from the desktop',
+                'system-surface': 'set by useSystemTheme.ts, from the desktop',
+                'system-surface-text': 'set by useSystemTheme.ts, from the desktop',
             },
             html: ['index.html'],
         },
