@@ -73,16 +73,16 @@ describe('App', () => {
         vi.mocked(chooseFileToSave).mockResolvedValue({ success: true, data: null });
         const wrapper = mount(App);
         await flushPromises();
-        await wrapper.find('[title="Open file (⌘O)"]').trigger('click');
-        await wrapper.find('[title="Save as (⌘⇧S)"]').trigger('click');
-        await wrapper.find('[title="Save file (⌘S)"]').trigger('click');
+        await wrapper.find('[title="Open file (Ctrl+O)"]').trigger('click');
+        await wrapper.find('[title="Save as (Ctrl+Shift+S)"]').trigger('click');
+        await wrapper.find('[title="Save file (Ctrl+S)"]').trigger('click');
         await flushPromises();
         expect(chooseFileToOpen).toHaveBeenCalledOnce();
         // An Untitled document's save is a save-as.
         expect(chooseFileToSave).toHaveBeenCalledTimes(2);
         await wrapper.find('textarea').setValue('draft');
         vi.mocked(confirmWarning).mockResolvedValue(true);
-        await wrapper.find('[title="New file (⌘N)"]').trigger('click');
+        await wrapper.find('[title="New file (Ctrl+N)"]').trigger('click');
         await flushPromises();
         expect(editor(wrapper).value).toBe('');
     });

@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The release schedule in the README says what happens when a quarter has nothing new: there is no release, rather than one with nothing in it.
 
+### Fixed
+
+- The toolbar's tooltips name the shortcut your system uses: `Ctrl+N` on Linux and Windows, `⌘N` on macOS.
+
 ## [1.0.6] - 2026-12-08
 
 ### Added

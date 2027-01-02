@@ -4,7 +4,7 @@ import { onMounted, onUnmounted } from 'vue';
 import { onFileOpened, type Unlisten } from '@/bridge/events';
 import { guardWindowClose } from '@/bridge/window';
 import { useDocument } from '@/composables/useDocument';
-import { useShortcuts } from '@/composables/useShortcuts';
+import { shortcutLabel, useShortcuts } from '@/composables/useShortcuts';
 
 const unlisteners: Unlisten[] = [];
 
@@ -51,22 +51,22 @@ onUnmounted(() => {
             </div>
             <nav class="actions">
                 <button
-                    title="New file (⌘N)"
+                    :title="`New file (${shortcutLabel('N')})`"
                     @click="newFile"
                     >new</button
                 >
                 <button
-                    title="Open file (⌘O)"
+                    :title="`Open file (${shortcutLabel('O')})`"
                     @click="openFile"
                     >open</button
                 >
                 <button
-                    title="Save file (⌘S)"
+                    :title="`Save file (${shortcutLabel('S')})`"
                     @click="saveFile"
                     >save</button
                 >
                 <button
-                    title="Save as (⌘⇧S)"
+                    :title="`Save as (${shortcutLabel('S', { shift: true })})`"
                     @click="saveFileAs"
                     >save as</button
                 >

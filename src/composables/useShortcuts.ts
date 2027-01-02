@@ -25,6 +25,12 @@ export function useShortcuts(actions: ShortcutActions): void {
     });
 }
 
+/** A shortcut as this system writes it: `⌘⇧S` on macOS, `Ctrl+Shift+S` elsewhere. */
+export function shortcutLabel(key: string, { shift = false } = {}): string {
+    if (navigator.userAgent.includes('Mac')) return `⌘${shift ? '⇧' : ''}${key}`;
+    return `Ctrl+${shift ? 'Shift+' : ''}${key}`;
+}
+
 /** The action a key press asks for, or `null` when it is not a shortcut. */
 function actionFor(event: KeyboardEvent): keyof ShortcutActions | null {
     if (!event.metaKey && !event.ctrlKey) return null;
