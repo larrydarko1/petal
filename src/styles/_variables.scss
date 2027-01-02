@@ -7,8 +7,9 @@
 
 // ── Typography ────────────────────────────────────────────────────────────────
 
-// The desktop's own: the GTK font on Linux, San Francisco on macOS.
-$font-family: system-ui, sans-serif;
+// The desktop's own: the GTK font on Linux, San Francisco on macOS. WebKitGTK's `system-ui` ignores
+// the GTK setting, so the prefixed name comes first.
+$font-family: -webkit-system-font, system-ui, sans-serif;
 $font-family-mono: 'SF Mono', 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
 
 $font-weight-medium: 500;
