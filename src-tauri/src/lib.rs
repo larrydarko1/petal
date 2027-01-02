@@ -4,13 +4,17 @@
 mod commands;
 mod error;
 mod logger;
+mod system_theme;
 
 use std::path::Path;
 
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+use tauri::WindowEvent;
 use tauri::{App, AppHandle, Emitter, Manager, PhysicalSize, RunEvent};
 use tauri_plugin_fs::FsExt;
 
 use crate::commands::file::{PendingFiles, FILE_OPENED};
+use crate::commands::theme::CurrentTheme;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -20,10 +24,15 @@ pub fn run() {
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init())
         .manage(PendingFiles::default())
-        .invoke_handler(tauri::generate_handler![commands::file::take_pending_files])
+        .manage(CurrentTheme::default())
+        .invoke_handler(tauri::generate_handler![
+            commands::file::take_pending_files,
+            commands::theme::read_system_theme
+        ])
         .setup(|app| {
             log::info!(version:% = app.package_info().version; "App started");
             size_main_window(app);
+            start_theme(app.handle());
             // Windows and Linux pass a file opened through the OS as an argument.
             #[cfg(not(target_os = "macos"))]
             for arg in std::env::args().skip(1) {
@@ -47,15 +56,47 @@ pub fn run() {
 }
 
 fn on_event(app: &AppHandle, event: RunEvent) {
-    // macOS delivers a file opened through the OS as an Apple Event.
-    #[cfg(target_os = "macos")]
-    if let RunEvent::Opened { urls } = event {
-        for path in urls.into_iter().filter_map(|url| url.to_file_path().ok()) {
-            queue_file(app, &path);
+    match event {
+        // macOS delivers a file opened through the OS as an Apple Event.
+        #[cfg(target_os = "macos")]
+        RunEvent::Opened { urls } => {
+            for path in urls.into_iter().filter_map(|url| url.to_file_path().ok()) {
+                queue_file(app, &path);
+            }
         }
+        // macOS announces no accent change, and GTK none that leaves the window's own style as it
+        // was. Both are made in another window, so coming back from it is a focus.
+        #[cfg(target_os = "macos")]
+        RunEvent::WindowEvent {
+            event: WindowEvent::Focused(true),
+            ..
+        } => system_theme::refresh(app),
+        #[cfg(target_os = "linux")]
+        RunEvent::WindowEvent {
+            event: WindowEvent::Focused(true),
+            ..
+        } => {
+            if let Err(err) = system_theme::refresh(app) {
+                log::warn!(err:? = err; "Could not read the GTK theme; the window keeps its colours");
+            }
+        }
+        _ => {}
     }
-    #[cfg(not(target_os = "macos"))]
-    let _ = (app, event);
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+    let _ = app;
+}
+
+/// Reads the desktop's colours before the window can ask for them.
+fn start_theme(app: &AppHandle) {
+    #[cfg(target_os = "linux")]
+    if let Err(err) = system_theme::watch(app) {
+        log::warn!(err:? = err; "Could not read the GTK theme; the window keeps its own colours");
+    }
+    #[cfg(target_os = "macos")]
+    system_theme::refresh(app);
+    // Windows: CSS knows every colour, the accent included.
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+    commands::theme::update_theme(app, Some(commands::theme::SystemTheme::default()));
 }
 
 /// Grants the webview the file the OS opened, and hands it to the window.
