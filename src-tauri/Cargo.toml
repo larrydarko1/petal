@@ -30,6 +30,13 @@ tauri-plugin-log = "2"
 thiserror = "2"
 time = { version = "0.3", features = ["formatting"] }
 
+# The version Tauri itself uses, so the window it hands over is the same type.
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.18"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSColor", "NSColorSpace", "objc2-core-foundation"] }
+
 [lints.rust]
 unsafe_code = "deny"
 

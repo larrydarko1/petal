@@ -4,7 +4,8 @@ import { onMounted, onUnmounted } from 'vue';
 import { onFileOpened, type Unlisten } from '@/bridge/events';
 import { guardWindowClose } from '@/bridge/window';
 import { useDocument } from '@/composables/useDocument';
-import { useShortcuts } from '@/composables/useShortcuts';
+import { shortcutLabel, useShortcuts } from '@/composables/useShortcuts';
+import { useSystemTheme } from '@/composables/useSystemTheme';
 
 const unlisteners: Unlisten[] = [];
 
@@ -21,6 +22,7 @@ const {
     confirmClose,
 } = useDocument();
 useShortcuts({ newFile, openFile, saveFile, saveFileAs });
+useSystemTheme();
 
 onMounted(async () => {
     // Listen before taking the queue, so a file opened in between is announced rather than lost.
@@ -51,24 +53,24 @@ onUnmounted(() => {
             </div>
             <nav class="actions">
                 <button
-                    title="New file (⌘N)"
+                    :title="`New file (${shortcutLabel('N')})`"
                     @click="newFile"
-                    >new</button
+                    >New</button
                 >
                 <button
-                    title="Open file (⌘O)"
+                    :title="`Open file (${shortcutLabel('O')})`"
                     @click="openFile"
-                    >open</button
+                    >Open</button
                 >
                 <button
-                    title="Save file (⌘S)"
+                    :title="`Save file (${shortcutLabel('S')})`"
                     @click="saveFile"
-                    >save</button
+                    >Save</button
                 >
                 <button
-                    title="Save as (⌘⇧S)"
+                    :title="`Save as (${shortcutLabel('S', { shift: true })})`"
                     @click="saveFileAs"
-                    >save as</button
+                    >Save As</button
                 >
             </nav>
         </header>
@@ -115,10 +117,8 @@ onUnmounted(() => {
             }
 
             .file-name {
-                font-family: $font-family-mono;
                 font-size: $font-size-sm;
                 font-weight: $font-weight-medium;
-                letter-spacing: $letter-spacing-normal;
                 color: $color-text-muted;
                 white-space: nowrap;
                 overflow: hidden;
@@ -135,10 +135,8 @@ onUnmounted(() => {
                 border: none;
                 padding: $space-2 $space-4;
                 border-radius: $radius-md;
-                font-family: $font-family-mono;
-                font-size: $font-size-xs;
-                font-weight: $font-weight-medium;
-                letter-spacing: $letter-spacing-wide;
+                font-family: inherit;
+                font-size: $font-size-sm;
                 color: $color-text-muted;
                 cursor: pointer;
                 transition:
@@ -147,7 +145,7 @@ onUnmounted(() => {
 
                 &:hover {
                     background: $color-accent-hover;
-                    color: $color-text;
+                    color: $color-surface-text;
                 }
 
                 &:active {

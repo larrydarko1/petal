@@ -29,7 +29,7 @@ Petal is a **minimal plain-text editor** for desktop built with **[Tauri 2](http
 ### Design
 
 - **Distraction-free** — one window, one document, a monospace editor and a four-button toolbar that doubles as the window's drag handle
-- **Dark theme** — a [Catppuccin Mocha](https://catppuccin.com) palette, with the native dialogs and scrollbar matching it
+- **Your desktop's colours** — Petal wears your GTK theme on Linux, KDE colour schemes included, and light or dark mode and the accent on macOS. It follows when they change. Without a theme it can read, it falls back to a [Catppuccin Mocha](https://catppuccin.com) palette
 - **Sized to your screen** — the window opens at a comfortable share of the monitor it starts on
 
 ## Security & Privacy
@@ -228,7 +228,7 @@ Petal gets a feature release four times a year, on the second Tuesday of March, 
 
 - **Desktop:** [Tauri 2](https://v2.tauri.app/) (Linux releases; macOS and Windows build from source)
 - **Frontend:** [Vue 3](https://vuejs.org), TypeScript, SCSS
-- **Backend:** Rust — the official fs, dialog and log plugins, and one command for files the OS opens
+- **Backend:** Rust — the official fs, dialog and log plugins, one command for files the OS opens and one for the desktop's colours
 - **Build Tool:** [Vite](https://vitejs.dev)
 - **Testing:** [Vitest](https://vitest.dev) + [Vue Test Utils](https://test-utils.vuejs.org)
 - **Linting & Formatting:** [@larrydarko/lint-config](https://www.npmjs.com/package/@larrydarko/lint-config) — one shared package that bundles [ESLint](https://eslint.org) (flat config) + [typescript-eslint](https://typescript-eslint.io), [Prettier](https://prettier.io), [stylelint](https://stylelint.io/), [knip](https://knip.dev) and the CI gate scripts — plus Clippy and rustfmt for the Rust
@@ -249,13 +249,14 @@ petal/
 │   │   └── window.ts           # The unsaved-changes guard on close
 │   ├── composables/
 │   │   ├── useDocument.ts      # The open document and its file operations
-│   │   └── useShortcuts.ts     # ⌘N, ⌘O, ⌘S, ⌘⇧S
+│   │   ├── useShortcuts.ts     # ⌘N, ⌘O, ⌘S, ⌘⇧S (Ctrl elsewhere)
+│   │   └── useSystemTheme.ts   # Hands the desktop's colours to CSS
 │   ├── consts/
 │   │   └── errorMessages.ts    # What the user reads for each error code
 │   ├── styles/
 │   │   ├── index.scss          # The global stylesheet, imported once by main.ts
-│   │   ├── _variables.scss     # Tokens and the palette; injected into every SFC, emits nothing
-│   │   ├── _theme.scss         # The palette as CSS custom properties
+│   │   ├── _variables.scss     # Tokens and Petal's own palette; injected into every SFC, emits nothing
+│   │   ├── _theme.scss         # The desktop's palette and Petal's own, as CSS custom properties
 │   │   └── _base.scss          # Reset, document shell, scrollbar, reduced motion
 │   ├── App.vue                 # The editor window
 │   └── main.ts                 # Vue app entry point
@@ -265,7 +266,10 @@ petal/
 │   │   ├── lib.rs              # The builder: plugins, state, commands, files opened by the OS
 │   │   ├── error.rs            # The Error every command returns, sent as a code
 │   │   ├── logger.rs           # tauri-plugin-log, with structured fields
-│   │   └── commands/file.rs    # take_pending_files
+│   │   ├── system_theme.rs     # Reads the GTK theme, or the macOS accent
+│   │   └── commands/
+│   │       ├── file.rs         # take_pending_files
+│   │       └── theme.rs        # read_system_theme, and the event for a change
 │   ├── capabilities/
 │   │   └── main.json           # What the main window may call
 │   ├── icons/                  # Only the icons a build reads; macOS derives its .icns from the PNGs
@@ -308,4 +312,4 @@ This project is licensed under the [MIT License](LICENSE).
 ## Acknowledgments
 
 - Built on [Tauri](https://tauri.app), which keeps a desktop app this small
-- Colours from the [Catppuccin](https://catppuccin.com) Mocha palette
+- Fallback colours from the [Catppuccin](https://catppuccin.com) Mocha palette

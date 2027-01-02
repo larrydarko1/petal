@@ -9,7 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Petal wears your desktop's colours in place of its own dark theme: the GTK theme on Linux, KDE colour schemes
+  included, and light or dark mode and the accent colour on macOS. It turns light on a light desktop, and follows
+  when you change theme.
+- The toolbar uses your desktop's font.
 - The release schedule in the README says what happens when a quarter has nothing new: there is no release, rather than one with nothing in it.
+
+### Fixed
+
+- The toolbar's tooltips name the shortcut your system uses: `Ctrl+N` on Linux and Windows, `⌘N` on macOS.
 
 ## [1.0.6] - 2026-12-08
 

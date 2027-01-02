@@ -1,7 +1,7 @@
 import { clearMocks, mockIPC } from '@tauri-apps/api/mocks';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { takePendingFiles } from '@/bridge/commands';
+import { readSystemTheme, takePendingFiles, type SystemTheme } from '@/bridge/commands';
 
 /** What `invoke` rejects with when a command fails: its `Error` serialised, a bare code string. */
 async function rejectWith(code: string): Promise<never> {
@@ -29,5 +29,23 @@ describe('takePendingFiles', () => {
         // would pass even if the bridge dropped the code.
         mockIPC(() => rejectWith('FILE_READ_FAILED'));
         expect(await takePendingFiles()).toEqual({ success: false, error: 'FILE_READ_FAILED' });
+    });
+});
+
+describe('readSystemTheme', () => {
+    it('calls the command by its Rust name and returns the theme', async () => {
+        const theme: SystemTheme = { accent: '#88c0d0', surfaces: null };
+        const calls: string[] = [];
+        mockIPC((cmd) => {
+            calls.push(cmd);
+            return theme;
+        });
+        expect(await readSystemTheme()).toEqual({ success: true, data: theme });
+        expect(calls).toEqual(['read_system_theme']);
+    });
+
+    it('returns the code the command rejected with', async () => {
+        mockIPC(() => rejectWith('FILE_READ_FAILED'));
+        expect(await readSystemTheme()).toEqual({ success: false, error: 'FILE_READ_FAILED' });
     });
 });

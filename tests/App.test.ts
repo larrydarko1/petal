@@ -2,9 +2,9 @@ import { flushPromises, mount } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import App from '@/App.vue';
-import { takePendingFiles } from '@/bridge/commands';
+import { readSystemTheme, takePendingFiles } from '@/bridge/commands';
 import { confirmWarning } from '@/bridge/dialogs';
-import { onFileOpened } from '@/bridge/events';
+import { onFileOpened, onThemeChanged } from '@/bridge/events';
 import { chooseFileToOpen, chooseFileToSave, readFile } from '@/bridge/files';
 import { guardWindowClose } from '@/bridge/window';
 
@@ -16,6 +16,7 @@ vi.mock('@/bridge/window');
 
 const unlistenFileOpened = vi.fn();
 const unlistenClose = vi.fn();
+const unlistenTheme = vi.fn();
 
 const editor = (wrapper: ReturnType<typeof mount>): HTMLTextAreaElement =>
     wrapper.find('textarea').element as HTMLTextAreaElement;
@@ -23,6 +24,8 @@ const editor = (wrapper: ReturnType<typeof mount>): HTMLTextAreaElement =>
 beforeEach(() => {
     vi.mocked(takePendingFiles).mockResolvedValue({ success: true, data: [] });
     vi.mocked(onFileOpened).mockResolvedValue(unlistenFileOpened);
+    vi.mocked(readSystemTheme).mockResolvedValue({ success: true, data: null });
+    vi.mocked(onThemeChanged).mockResolvedValue(unlistenTheme);
     vi.mocked(guardWindowClose).mockResolvedValue(unlistenClose);
     vi.mocked(readFile).mockResolvedValue({ success: true, data: 'saved text' });
 });
@@ -73,16 +76,16 @@ describe('App', () => {
         vi.mocked(chooseFileToSave).mockResolvedValue({ success: true, data: null });
         const wrapper = mount(App);
         await flushPromises();
-        await wrapper.find('[title="Open file (⌘O)"]').trigger('click');
-        await wrapper.find('[title="Save as (⌘⇧S)"]').trigger('click');
-        await wrapper.find('[title="Save file (⌘S)"]').trigger('click');
+        await wrapper.find('[title="Open file (Ctrl+O)"]').trigger('click');
+        await wrapper.find('[title="Save as (Ctrl+Shift+S)"]').trigger('click');
+        await wrapper.find('[title="Save file (Ctrl+S)"]').trigger('click');
         await flushPromises();
         expect(chooseFileToOpen).toHaveBeenCalledOnce();
         // An Untitled document's save is a save-as.
         expect(chooseFileToSave).toHaveBeenCalledTimes(2);
         await wrapper.find('textarea').setValue('draft');
         vi.mocked(confirmWarning).mockResolvedValue(true);
-        await wrapper.find('[title="New file (⌘N)"]').trigger('click');
+        await wrapper.find('[title="New file (Ctrl+N)"]').trigger('click');
         await flushPromises();
         expect(editor(wrapper).value).toBe('');
     });
@@ -93,5 +96,6 @@ describe('App', () => {
         wrapper.unmount();
         expect(unlistenFileOpened).toHaveBeenCalledOnce();
         expect(unlistenClose).toHaveBeenCalledOnce();
+        expect(unlistenTheme).toHaveBeenCalledOnce();
     });
 });

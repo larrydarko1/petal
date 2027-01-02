@@ -7,13 +7,14 @@
 
 // ── Typography ────────────────────────────────────────────────────────────────
 
-$font-family: -apple-system, blinkmacsystemfont, 'Segoe UI', system-ui, sans-serif;
+// The desktop's own: the GTK font on Linux, San Francisco on macOS. WebKitGTK's `system-ui` ignores
+// the GTK setting, so the prefixed name comes first.
+$font-family: -webkit-system-font, system-ui, sans-serif;
 $font-family-mono: 'SF Mono', 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
 
 $font-weight-medium: 500;
 
-$font-size-xs: 0.7188rem; // 11.5px — the toolbar buttons
-$font-size-sm: 0.75rem; // 12px — the file name
+$font-size-sm: 0.8125rem; // 13px — the toolbar
 $font-size-md: 0.8438rem; // 13.5px — the text being edited
 
 // The editor's, not a paragraph's: monospace text being written, where the gap
@@ -21,8 +22,6 @@ $font-size-md: 0.8438rem; // 13.5px — the text being edited
 $line-height-relaxed: 1.75;
 
 $letter-spacing-tight: 0.01em;
-$letter-spacing-normal: 0.02em;
-$letter-spacing-wide: 0.03em;
 
 // ── Spacing ───────────────────────────────────────────────────────────────────
 
@@ -61,12 +60,12 @@ $transition-base: $duration-base ease;
 
 // ── Palette ───────────────────────────────────────────────────────────────────
 
-// Raw values, not `color-mix()` over the accent: Petal runs on WebKit versions
-// that predate it.
+// Petal's own, Catppuccin Mocha, for a desktop whose colours can't be read.
 $theme-default: (
     'bg': #1e1e2e,
     'surface': #181825,
     'border': #313244,
+    'surface-text': #cdd6f4,
     'text': #cdd6f4,
     'text-muted': #a6adc8,
     'accent': #cba6f7,
@@ -78,6 +77,7 @@ $theme-default: (
 $color-bg: var(--color-bg);
 $color-surface: var(--color-surface);
 $color-border: var(--color-border);
+$color-surface-text: var(--color-surface-text);
 $color-text: var(--color-text);
 $color-text-muted: var(--color-text-muted);
 $color-accent: var(--color-accent);
