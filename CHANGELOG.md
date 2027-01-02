@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The toolbar uses your desktop's font.
 - The release schedule in the README says what happens when a quarter has nothing new: there is no release, rather than one with nothing in it.
 
 ### Fixed

@@ -53,22 +53,22 @@ onUnmounted(() => {
                 <button
                     :title="`New file (${shortcutLabel('N')})`"
                     @click="newFile"
-                    >new</button
+                    >New</button
                 >
                 <button
                     :title="`Open file (${shortcutLabel('O')})`"
                     @click="openFile"
-                    >open</button
+                    >Open</button
                 >
                 <button
                     :title="`Save file (${shortcutLabel('S')})`"
                     @click="saveFile"
-                    >save</button
+                    >Save</button
                 >
                 <button
                     :title="`Save as (${shortcutLabel('S', { shift: true })})`"
                     @click="saveFileAs"
-                    >save as</button
+                    >Save As</button
                 >
             </nav>
         </header>
@@ -115,10 +115,8 @@ onUnmounted(() => {
             }
 
             .file-name {
-                font-family: $font-family-mono;
                 font-size: $font-size-sm;
                 font-weight: $font-weight-medium;
-                letter-spacing: $letter-spacing-normal;
                 color: $color-text-muted;
                 white-space: nowrap;
                 overflow: hidden;
@@ -135,10 +133,8 @@ onUnmounted(() => {
                 border: none;
                 padding: $space-2 $space-4;
                 border-radius: $radius-md;
-                font-family: $font-family-mono;
-                font-size: $font-size-xs;
-                font-weight: $font-weight-medium;
-                letter-spacing: $letter-spacing-wide;
+                font-family: inherit;
+                font-size: $font-size-sm;
                 color: $color-text-muted;
                 cursor: pointer;
                 transition:
